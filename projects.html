@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-pink-300 text-gray-100">
+
+
+<header class="navbar">
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<section class="section">
+  <h2 class="section-title">My Projects</h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+
+    
+    <div
+      class="card project-card"
+      onclick="openProject(
+        'Hotel Management System',
+        'December 2024',
+        'https://janinesuello.github.io/HMS/',
+        'A web-based system for villa imeldas management system. This was created using html, css and javascript. It was a group project for the subject dbs1'
+      )"
+    >
+      <h3 class="text-lg font-semibold">Hotel Management System</h3>
+      <p class="text-sm text-gray-400 mt-1">December 2024</p>
+    </div>
+
+    <div
+      class="card project-card"
+      onclick="openProject(
+        'Ionic App',
+        'April 2025',
+        'https://janinesuello.github.io/it35-lab/',
+        'A web application created using ionic framework. Its like a social app/site because users can interact with each othe through it. Its an individual project for the subjct IT35-lab'
+      )"
+    >
+      <h3 class="text-lg font-semibold">Ionic App</h3>
+      <p class="text-sm text-gray-400 mt-1">April 2025</p>
+    </div>
+
+    <div
+      class="card project-card"
+      onclick="openProject(
+        'CrimpTask',
+        'May 2025',
+        'https://sarahsuyat.github.io/CrimpTask/',
+        'CrimpTask was initially developed as a group project. It is a web-based task management application where instructors create tasks that students are required to complete. Later on, the project was reused and further enhanced as an individual project for the subject Information Assurance and Security (IAS).'
+      )"
+    >
+      <h3 class="text-lg font-semibold">CrimpTask</h3>
+      <p class="text-sm text-gray-400 mt-1">May 2025</p>
+    </div>
+
+    <div
+      class="card project-card"
+      onclick="openProject(
+        'Invitation',
+        'January 2026',
+        'https://janinesuello.github.io/Invitation/',
+        'A web-based invitation created for my niece s christening, and its not a school project hehe.'
+      )"
+    >
+      <h3 class="text-lg font-semibold">Invitation</h3>
+      <p class="text-sm text-gray-400 mt-1">January 2026</p>
+    </div>
+
+  </div>
+</section>
+
+
+<div id="projectModal" class="project-modal" onclick="closeProject()">
+  <div class="project-modal-content" onclick="event.stopPropagation()">
+    <h3 id="projectTitle"></h3>
+    <p id="projectDate" class="project-date"></p>
+    <p id="projectDescription" class="project-description"></p>
+
+    <a
+      id="projectLink"
+      href="#"
+      target="_blank"
+      class="project-link"
+    >
+      View on Live →
+    </a>
+  </div>
+</div>
+
+
+<footer class="footer">© 2026 Grasyana</footer>
+
+
+<script>
+  function openProject(title, date, link, description) {
+    document.getElementById("projectTitle").innerText = title;
+    document.getElementById("projectDate").innerText = "Created: " + date;
+    document.getElementById("projectDescription").innerText = description;
+
+    const projectLink = document.getElementById("projectLink");
+    projectLink.href = link;
+
+    document.getElementById("projectModal").classList.add("show");
+  }
+
+  function closeProject() {
+    document.getElementById("projectModal").classList.remove("show");
+  }
+</script>
+
+</body>
+</html>
