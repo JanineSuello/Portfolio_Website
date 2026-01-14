@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-pink-300 text-gray-100">
+
+
+<header class="navbar">
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<section class="section">
+
+  <h2 class="section-title">Who is Janine?</h2>
+
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <p class="text-lg leading-relaxed text-gray-200">
+      I am a fourth-year <strong>BSIT student</strong> at Northern Bukidnon State College,
+      currently residing in Pol-oton, Tankulan, Manolo Fortich, Bukidnon.
+      I just turned <strong>24</strong> last January 10.
+      <br /><br />
+      I initially took this course for practical reasons, but as I went through it,
+      I discovered a genuine interest in <strong>web development</strong>.
+      Now, I aspire to pursue this field professionally after graduation.
+    </p>
+
+    <div class="flex justify-center gap-6 flex-wrap">
+      <img
+          src="pics/1.jpeg"
+          alt="Janine photo 1"
+          class="w-40 h-40 object-cover rounded-xl shadow-lg clickable-photo"
+          onclick="openImage(this.src)"
+        />
+
+      <img
+        src="pics/2.jpeg"
+        alt="Janine photo 2"
+        class="w-40 h-40 object-cover rounded-xl shadow-lg clickable-photo"
+          onclick="openImage(this.src)"
+      />
+    </div>
+  </div>
+
+  <div class="mt-16">
+    <h2 class="section-title">Things I Like</h2>
+
+    <ul class="space-y-4 text-lg">
+      <li>📚 Loves reading</li>
+      <li>🎬 Watching movies</li>
+      <li>😴 Sleeping</li>
+
+      <li class="flex items-center gap-4">
+  <img
+    src="pics/yazmin.png"
+    alt="Yazmin Aaliyah"
+    class="w-14 h-14 rounded-full object-cover border-2 border-indigo-400 cursor-pointer hover:scale-105 transition"
+    onclick="openImage(this.src)"
+  />
+  <span>
+    Currently, my favorite person is my niece
+    <strong>Yazmin Aaliyah</strong> ❤️
+  </span>
+</li>
+
+    </ul>
+  </div>
+
+</section>
+
+<footer class="footer">
+  © 2026 Grasyana
+</footer>
+
+<div id="imageModal" class="image-modal" onclick="closeImage()">
+  <img id="modalImage" src="" alt="Expanded view" />
+</div>
+
+</body>
+<script>
+  function openImage(src) {
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImage");
+    modalImg.src = src;
+    modal.classList.add("show");
+  }
+
+  function closeImage() {
+    const modal = document.getElementById("imageModal");
+    modal.classList.remove("show");
+  }
+</script>
+
+</html>
